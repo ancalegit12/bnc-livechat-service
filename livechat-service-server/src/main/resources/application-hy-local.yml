@@ -1,0 +1,171 @@
+## 配置中心apollo配置
+apollo:
+  bootstrap:
+    eagerLoad.enabled: false
+    enabled : false
+    namespaces: application
+  meta: http://192.168.98.52:8080/
+
+# 可以将配置，移到配置中心
+dubbo:
+  registry:
+    address: nacos://127.0.0.1:8848
+    check: false
+  protocol:
+    name: dubbo      #   固定使用dubbo协议，请不要修改
+    port: 14035       #   dubbo服务启动的端口号， 需要根据应用情况手动指定
+  privoder:
+    threads: 300
+
+#引入mybatis的配置文件
+mybatis:
+  mapper-locations: classpath*:mapper/*.xml
+  configuration:
+    # 使用jdbc的getGeneratedKeys获取数据库自增主键值
+    use-generated-keys: true
+    # 使用列别名替换列名 默认:true
+    use-column-label: true
+    # 开启驼峰命名转换:Table{create_time} -> Entity{createTime}
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+spring:
+  #mysql 配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/mobile_app?autoReconnect=true&rewriteBatchedStatements=true&userUnicode=true&characterEncoding=utf8&useAffectedRows=true&serverTimezone=UTC
+    username: mobile_app_user
+    password: admin
+    driver-class-name: com.mysql.jdbc.Driver
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      minimum-idle: 3  #最小空闲连接数量
+      auto-commit: true  #此属性控制从池返回的连接的默认自动提交行为,默认值：true
+      idle-timeout: 10000  #空闲连接存活最大时间，默认600000（10分钟）
+      pool-name: DatebookHikariCP
+      max-lifetime: 1800000  #此属性控制池中连接的最长生命周期，值0表示无限生命周期，默认1800000即30分钟
+      connection-timeout: 30000
+      maximum-pool-size: 30 #最大连接数
+
+  # redis 配置
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+    database: 4
+    timeout: 1000000
+    jedis:
+      pool:
+        max-wait: 1000ms
+        max-active: 200
+        max-idle: 30
+        min-idle: 0
+
+#RocketMQ
+rocketmq:
+  name:
+    server:
+      address: 192.168.161.198:9876;192.168.162.198:9876
+
+dialog:
+  window:
+    menu:
+      en: '{"headers":[{"id":"1","text":"Transfer to your friend","icon":"https://profile-img.bankneo.co.id/default/dialog/menu/header/transfer.png","link":"neobank://v.bnc.com/25?phone={toUserPhoneNumber}&nickname={toUserNickname}&realname={toUserName}&image={toUserAvatar}","tab":"Cashback"}],"menu":[{"id":"1","text":"Photo","icon":"https://profile-img.bankneo.co.id/default/dialog/menu/photo.png","tab":""},{"id":"2","text":"Camera","icon":"https://profile-img.bankneo.co.id/default/dialog/menu/camera.png","tab":""},{"id":"3","text":"Transfer","icon":"https://profile-img.bankneo.co.id/default/dialog/menu/transfer.png","tab":"Cashback"}]}'
+      in: '{"headers":[{"id":"1","text":"Transfer ke teman","icon":"https://profile-img.bankneo.co.id/default/dialog/menu/header/transfer.png","link":"neobank://v.bnc.com/25?phone={toUserPhoneNumber}&nickname={toUserNickname}&realname={toUserName}&image={toUserAvatar}","tab":"Cashback"}],"menu":[{"id":"1","text":"Foto","icon":"https://profile-img.bankneo.co.id/default/dialog/menu/photo.png","tab":""},{"id":"2","text":"Kamera","icon":"https://profile-img.bankneo.co.id/default/dialog/menu/camera.png","tab":""},{"id":"3","text":"Transfer","icon":"https://profile-img.bankneo.co.id/default/dialog/menu/transfer.png","tab":"Cashback"}]}'
+      linksToHandle: neobank://v.bnc.com/25?phone={toUserPhoneNumber}&nickname={toUserNickname}&realname={toUserName}&image={toUserAvatar}
+livechat:
+  message:
+    activity:
+      enable: true
+      image: https://profile-img.bankneo.co.id/default/Ri6MXwdXnG9cVqtljbXA8_mBxwRWnEAuBSzsTpEHrbQ.png
+      link: neobank://v.bnc.com/18
+      prompt:
+        en: english
+        in: bahasa Indonesia
+      promptIcon: https://profile-img.bankneo.co.id/default/activity-prompt-icon.png
+    addFriend:
+      en: You have added the receiver to your contact
+      enable: true
+      in: Kamu telah menambah penerima ke dalam list kontak
+    blockFriend:
+      en: You've blocked the contact
+      enable: true
+      in: Kamu sudah memblokir kontak
+    invitingOpenAccount:
+      en: Welcome to neobank! Enjoy FREE and quick transfer here. Check your rewards in the 'Profile' page
+      enable: true
+      in: Selamat datang di neobank! Transfer praktis dan GRATIS di sini. Cek rewards kamu di halaman 'Profil'
+    link:
+      enable: true
+    offlinePushDefaultTitle:
+      en: You've got a message
+      in: Ada pesan untuk kamu
+    transfer:
+      enable: true
+      icon: https://profile-img.bankneo.co.id/default/transfer-message.png
+      link: neobank://v.bnc.com/6?traxId={traxId}
+      prompt:
+        en: '[Transfer] You''ve transferred Rp'
+        in: '[Transfer] Transfer keluar Rp'
+      receiver:
+        link: neobank://v.bnc.com/21?serialNo={serialNo}&aesAccountNo={aesAccountNo}&subAcctSeq={subAcctSeq}
+      receiverPrompt:
+        en: '[Transfer] Transferred to you Rp'
+        in: '[Transfer] Mentransfer Rp'
+      receiverText:
+        en: Transfer to you
+        in: Terima transfer
+      text:
+        en: Transfer successful
+        in: Transfer berhasil
+      timeout: 1800
+    unblockFriend:
+      en: You've unblocked the contact
+      enable: true
+      in: Kamu telah membuka blokir kontak
+  official:
+    account:
+      env:
+        pre:
+          tag: PRE
+      preview:
+        accounts: 89956789123,82172892303
+      update:
+        user:
+          tag: true
+
+# 红包相关参数
+red:
+  packet:
+    min:
+      create:
+        capacity: 2
+    expired:
+      interval: 86400000
+    wait:
+      create:
+        interval: 200
+
+group:
+  icon:
+    default: https://img.bankneo.co.id/bnc-public-bucket/ads/img/LKiC4tnNmafJ-oitCfZyRvQMbQTI-P5VHKkL107OhJ0.png
+  topic:
+    map:
+      en:
+        - content: 热门大群
+          id: 1
+          name: 热门
+        - content: 天台的门不能关，要留给炒股票的人
+          id: 2
+          name: 股票交流
+        - content: 能坑一个是一个
+          id: 3
+          name: 大削价
+      in:
+        - content: 热门大群
+          id: 1
+          name: 热门
+        - content: 韭菜是一种非常顽强，非常有生命力的股民，今天割完明天又长了，一茬又一茬，生生不息
+          id: 2
+          name: 财富交流
+        - content: 买一送一，大折价
+          id: 3
+          name: 促销福利

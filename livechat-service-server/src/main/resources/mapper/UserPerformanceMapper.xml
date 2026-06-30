@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.bnc.livechat.server.mapper.UserPerformanceMapper">
+    <sql id="User_Column_List">
+        uid, phone_number, customer_name as name, avatar, ecif_id, create_time, update_time
+    </sql>
+
+    <sql id="User_Ext_Column_List" >
+        id, uid, user_account, nick_name, is_default_nick
+    </sql>
+
+    <select id="getUserProfileByUid" resultType="com.bnc.livechat.server.entity.UserProfile">
+        SELECT
+            <include refid="User_Column_List" />
+        FROM
+            t_user
+        WHERE
+            uid = #{uid}
+    </select>
+
+    <select id="getUserProfileByPhoneNumber" resultType="com.bnc.livechat.server.entity.UserProfile">
+        SELECT
+            <include refid="User_Column_List" />
+        FROM
+            t_user
+        WHERE
+            phone_number = #{phoneNumber}
+    </select>
+
+    <select id="getUserProfileByUidList" resultType="com.bnc.livechat.server.entity.UserProfile">
+        SELECT
+            <include refid="User_Column_List" />
+        FROM
+        t_user
+        WHERE uid IN
+        <foreach item="id" index="index" collection="list" open="(" separator="," close=" )">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="wildcardUser" resultType="com.bnc.livechat.server.entity.UserProfile">
+        SELECT
+            <include refid="User_Column_List" />
+        FROM
+        t_user
+        WHERE
+        customer_name like #{userAccount} limit 20
+    </select>
+</mapper>

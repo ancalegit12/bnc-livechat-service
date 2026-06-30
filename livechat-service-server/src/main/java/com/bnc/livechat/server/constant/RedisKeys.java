@@ -1,0 +1,57 @@
+package com.bnc.livechat.server.constant;
+
+public interface RedisKeys {
+    String LOCK_KEY_BLOCK_FRIEND = "BLOCK_FRIEND_";
+
+    int BLOCK_FRIEND_LOCK_IN_SECONDS = 2;
+
+    String OFFICIAL_ACCOUNT_POST_RANDOM_KEY = "OFFICIAL_ACCOUNT_POST_RANDOM_";
+
+    Long OFFICIAL_ACCOUNT_POST_RANDOM_EXPIRATION = 7L;
+
+    String LOCK_KEY_SUBSCRIBE_OFFICIAL_ACCOUNT = "SUBSCRIBE_OFFICIAL_ACCOUNT";
+
+    int SUBSCRIBE_OFFICIAL_ACCOUNT_LOCK_IN_SECONDS = 2;
+
+    String BNC_USER_EXT_UPDATE_PREFIX = "BNC_USER_EXT_UPDATE_";
+
+    String MESSAGE_KEY_PREFIX = "LIVECHAT_MESSAGE_";
+
+    String LIVECHAT_USER_CACHE = "LIVECHAT_USER_CACHE_";
+
+    String GROUP_MEMBER_PROFILE_RATE_LIMITER = "GROUP_MEMBER_PROFILE_RATE_LIMITER_";
+
+    String LOCK_KEY_ADD_FRIEND = "ADD_FRIEND_";
+
+    int ADD_FRIEND_LOCK_IN_SECONDS = 2;
+
+    String GROUP_DEFAULT_NAME_FLAG = "GROUP_DEFAULT_NAME_FLAG_";
+
+    /**
+     * K: GROUP_SNAPSHOT_{tag} V: #{id}#{version}
+     * K: GROUP_SNAPSHOT_{id}_{version} V: member set
+     */
+    String GROUP_SNAPSHOT = "GROUP_SNAPSHOT_";
+
+    String OFFICIAL_ARTICLE_READ_NUM = "official:article:readNum:";
+    String OFFICIAL_ARTICLE_POST_TIME = "official:article:postTime:";
+    String OFFICIAL_ARTICLE_LIST = "official:article:list";
+
+    String ADD_FRIENDS_REQUEST_LOCK = "ADD_FRIENDS_REQUEST_LOCK_";
+
+    String UPDATE_GROUP_MEMBER_CNT_LOCK = "UPDATE_GROUP_MEMBER_CNT_LOCK_";
+
+    String ADD_FRIEND_READ_WRITE_LOCK = "ADD_FRIEND_READ_WRITE_LOCK_";
+
+    /**
+     * 用户查看手机号用户次数上限
+     * 新增好友场景
+     */
+    String FRIEND_FETCH_PHONE_NUMBER_CNT_LIMIT = "FRIEND_FETCH_PHONE_NUMBER_CNT_LIMIT_";
+
+    /**
+     * 用户搜索手机号用户次数上限
+     * 用户搜索场景
+     */
+    String USER_SEARCH_PHONE_NUMBER_CNT_LIMIT = "USER_SEARCH_PHONE_NUMBER_CNT_LIMIT_";
+}

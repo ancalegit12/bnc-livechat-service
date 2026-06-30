@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.bnc.livechat.server.mapper.OfficialAccountPostMapper">
+    <resultMap id="BaseResultMap" type="com.bnc.livechat.server.entity.OfficialAccountPost">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="status" property="status" jdbcType="TINYINT"/>
+        <result column="type" property="type" jdbcType="TINYINT"/>
+        <result column="post_time" property="postTime" jdbcType="BIGINT"/>
+        <result column="cover" property="cover" jdbcType="LONGVARCHAR"/>
+        <result column="link" property="link" jdbcType="LONGVARCHAR"/>
+        <result column="title_en" property="titleEn" jdbcType="VARCHAR"/>
+        <result column="title_idn" property="titleIdn" jdbcType="VARCHAR"/>
+        <result column="subTitle_en" property="subTitleEn" jdbcType="VARCHAR"/>
+        <result column="subTitle_idn" property="subTitleIdn" jdbcType="VARCHAR"/>
+        <result column="official_account_id" property="officialAccountId" jdbcType="BIGINT"/>
+        <result column="creator" property="creator" jdbcType="BIGINT"/>
+        <result column="updator" property="updator" jdbcType="BIGINT"/>
+        <result column="publisher" property="publisher" jdbcType="BIGINT"/>
+        <result column="remark" property="remark" jdbcType="BIGINT"/>
+        <result column="create_time" property="createTime" jdbcType="BIGINT"/>
+        <result column="update_time" property="updateTime" jdbcType="BIGINT"/>
+        <result column="preview" property="preview" jdbcType="BIT"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        id, status, post_time, cover, link,`type`,
+        title_en, title_idn, subTitle_en, subTitle_idn, official_account_id,
+        creator, updator,publisher,remark, create_time,update_time,preview
+    </sql>
+    <select id="query" resultMap="BaseResultMap" parameterType="java.lang.Long">
+        select
+        <include refid="Base_Column_List"/>
+        from t_official_account_post
+        where id = #{id}
+    </select>
+    <select id="selectListBySelective" resultType="com.bnc.livechat.server.entity.OfficialAccountPost">
+        select
+            <include refid="Base_Column_List"/>
+        from t_official_account_post
+        <trim prefix="where" suffixOverrides="and|or">
+            <if test="id != null">
+                id = #{id} and
+            </if>
+            <if test="status != null">
+                status = #{status} and
+            </if>
+            <if test="type != null">
+                type = #{type} and
+            </if>
+            <if test="postTime != null">
+                post_time = #{postTime} and
+            </if>
+            <if test="cover != null">
+                cover = #{cover} and
+            </if>
+            <if test="link != null">
+                link = #{link} and
+            </if>
+            <if test="titleEn != null">
+                title_en = #{titleEn} and
+            </if>
+            <if test="subTitleIdn != null">
+                subTitle_idn = #{subTitleIdn} and
+            </if>
+            <if test="officialAccountId != null">
+                official_account_id = #{officialAccountId} and
+            </if>
+            <if test="creator != null">
+                creator = #{creator} and
+            </if>
+            <if test="updator != null">
+                updator = #{updator} and
+            </if>
+            <if test="publisher != null">
+                publisher = #{publisher} and
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime} and
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime} and
+            </if>
+            <if test="preview != null">
+                preview = #{preview}
+            </if>
+        </trim>
+
+        order by id desc
+    </select>
+    <select id="selectListBySelectiveOrderByPostTime"
+            resultType="com.bnc.livechat.server.entity.OfficialAccountPost">
+        select
+        <include refid="Base_Column_List"/>
+        from t_official_account_post
+        <trim prefix="where" suffixOverrides="and|or">
+            <if test="id != null">
+                id = #{id} and
+            </if>
+            <if test="status != null">
+                status = #{status} and
+            </if>
+            <if test="type != null">
+                type = #{type} and
+            </if>
+            <if test="postTime != null">
+                post_time = #{postTime} and
+            </if>
+            <if test="cover != null">
+                cover = #{cover} and
+            </if>
+            <if test="link != null">
+                link = #{link} and
+            </if>
+            <if test="titleEn != null">
+                title_en = #{titleEn} and
+            </if>
+            <if test="subTitleIdn != null">
+                subTitle_idn = #{subTitleIdn} and
+            </if>
+            <if test="officialAccountId != null">
+                official_account_id = #{officialAccountId} and
+            </if>
+            <if test="creator != null">
+                creator = #{creator} and
+            </if>
+            <if test="updator != null">
+                updator = #{updator} and
+            </if>
+            <if test="publisher != null">
+                publisher = #{publisher} and
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime} and
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime} and
+            </if>
+            <if test="preview != null">
+                preview = #{preview}
+            </if>
+        </trim>
+
+        order by post_time desc
+    </select>
+    <select id="selectCount" resultType="java.lang.Long">
+        select count(*) from t_official_account_post where status = 1 and `type` = 1;
+    </select>
+
+
+    <sql id="Max_Post_Time_Column">
+        id, status, max(post_time) as `post_time`, cover, link,`type`,
+        title_en, title_idn, subTitle_en, subTitle_idn, official_account_id,
+        creator, updator,publisher,remark, create_time,update_time,preview
+    </sql>
+
+    <select id="getLastPostByOfficialAccountIds"
+            resultType="com.bnc.livechat.server.entity.OfficialAccountPost">
+        select
+        <include refid="Max_Post_Time_Column"/>
+        from t_official_account_post
+        where `status` = 1 and official_account_id in
+        <foreach collection="officialAccountIds" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        group by official_account_id
+    </select>
+
+</mapper>

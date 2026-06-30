@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.bnc.livechat.server.mapper.UserExtMapper">
+
+    <sql id="Base_Column_List" >
+    id, uid, user_account, nick_name, is_default_nick
+    </sql>
+
+    <select id="getUserExtByUid" resultType="com.bnc.livechat.server.entity.UserExt">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM
+            t_user_ext
+        WHERE
+            uid = #{uid}
+    </select>
+
+    <select id="countUserExtByUserAccount" resultType="java.lang.Integer">
+        SELECT
+            count(*)
+        FROM
+            t_user_ext
+        WHERE
+            user_account = #{userAccount}
+    </select>
+
+    <select id="countUserExtByShortNickName" resultType="java.lang.Integer">
+        SELECT
+            count(*)
+        FROM
+            t_user_ext
+        WHERE
+            short_nick_name = #{shortNickName}
+    </select>
+
+    <select id="getUserExtByUidList" resultType="com.bnc.livechat.server.entity.UserExt">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM
+        t_user_ext
+        WHERE uid IN
+        <foreach item="id" index="index" collection="list" open="(" separator="," close=" )">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="getUserExtByAccount" resultType="com.bnc.livechat.server.entity.UserExt">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM
+        t_user_ext
+        WHERE
+        user_account = #{userAccount}
+    </select>
+
+    <select id="getUserExtByAccounts" resultType="com.bnc.livechat.server.entity.UserExt">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM
+        t_user_ext
+        WHERE user_account IN
+        <foreach item="account" index="index" collection="list" open="(" separator="," close=" )">
+            #{account}
+        </foreach>
+    </select>
+
+    <update id="updateAccountAndNameByUid" parameterType="com.bnc.livechat.server.entity.UserExt">
+        UPDATE
+            t_user_ext
+        SET
+        <if test="userAccount != null" >
+            user_account = #{userAccount,jdbcType=VARCHAR},
+        </if>
+            nick_name = #{nickName},
+            is_default_nick = #{isDefaultNick}
+        WHERE
+            uid = #{uid}
+    </update>
+</mapper>
